@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+  --font-display: 'Barlow Condensed', Impact, sans-serif;
+  --color-acid: #dcfb36;
+  --color-ink: #141414;
+  --color-paper: #f8f8f5;
+  --color-nav-glass: #a9bace;
+  --color-footer-slate: #29394c;
+  --color-card-frost: #e7edf2;
+  --shadow-product: 0 2px 5px #26384d14, 0 12px 26px -12px #26384d52;
+  --shadow-product-raised: 0 4px 8px #26384d1c, 0 19px 34px -13px #26384d6b;
+}
+
+@keyframes drawer-in {
+  from { transform: translateX(20px); opacity: .6; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes brand-preloader {
+  0%, 66% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes brand-logo-in {
+  from { opacity: 0; transform: translateY(9px) scale(.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes brand-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

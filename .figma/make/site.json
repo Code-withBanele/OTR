@@ -1,0 +1,10 @@
+{
+  "description": "Shop Off The Radar’s curated streetwear collection through a minimalist, premium storefront designed for style-conscious shoppers.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
